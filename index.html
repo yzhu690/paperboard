@@ -1709,18 +1709,18 @@ details.man-adv .inner{padding:0 12px 12px}
   </g>
   <g font-family="Noto Sans SC, sans-serif" font-size="9.5" fill="#6f7883">
     <text x="24" y="88" data-zh="手机" data-en="Phone">手机</text>
-    <text x="98" y="86" data-zh="同一个邮箱" data-en="Same email">同一个邮箱</text>
+    <text x="98" y="86" data-zh="同一个豆包账号" data-en="Same Doubao account">同一个豆包账号</text>
     <text x="238" y="86" data-zh="云端" data-en="Cloud">云端</text>
   </g>
 </svg>
-<div class="man-step"><span class="n">1</span><div class="t" data-zh="点下面的 <b>「登录云端账号」</b>，选「账号密码」，填你的邮箱和一个密码。" data-en="Tap <b>“Sign in to cloud”</b> below, choose email + password, and enter your email and a password.">点下面的 <b>「登录云端账号」</b>，选「账号密码」，填你的邮箱和一个密码。</div></div><div class="man-step"><span class="n">2</span><div class="t" data-zh="这个邮箱第一次用的话，<b>会自动帮你注册并直接进去</b>，不用等邮件。" data-en="If this email is new, it <b>registers you automatically and signs you in</b> — no email needed.">这个邮箱第一次用的话，<b>会自动帮你注册并直接进去</b>，不用等邮件。</div></div><div class="man-step"><span class="n">3</span><div class="t" data-zh="登录好后，手机和电脑都填<b>同一个邮箱</b>，两边就是同一份画板，改哪边都会自己同步。" data-en="Sign in with the <b>same email</b> on phone and computer and they become one board; edits sync by themselves.">登录好后，手机和电脑都填<b>同一个邮箱</b>，两边就是同一份画板，改哪边都会自己同步。</div></div>      <div class="man-actions">
-        <button class="btn primary" id="btnCloudLogin" type="button" data-zh="登录云端账号（推荐）" data-en="Sign in to cloud (recommended)">登录云端账号（推荐）</button>
+<div class="man-step"><span class="n">1</span><div class="t" data-zh="<b>不用登录</b>。在同一个豆包账号里打开这个画板，电脑和手机就是同一份。" data-en="<b>No sign-in.</b> Open this board inside the same Doubao account and phone and computer become one board."><b>不用登录</b>。在同一个豆包账号里打开这个画板，电脑和手机就是同一份。</div></div><div class="man-step"><span class="n">2</span><div class="t" data-zh="第一次打开会<b>自动建一个只有你能看到的小档案</b>，不用填邮箱、不用等验证码。" data-en="The first launch <b>creates a private profile automatically</b> — no email, no code.">第一次打开会<b>自动建一个只有你能看到的小档案</b>，不用填邮箱、不用等验证码。</div></div><div class="man-step"><span class="n">3</span><div class="t" data-zh="改动几秒后自己上去，换设备打开就拉最新的。<b>下面这个按钮平时不用点</b>。" data-en="Edits upload within seconds and any device pulls the latest. <b>You rarely need the button below.</b>">改动几秒后自己上去，换设备打开就拉最新的。<b>下面这个按钮平时不用点</b>。</div></div>      <div class="man-actions">
+        <button class="btn primary" id="btnCloudLogin" type="button" data-zh="同步设置（一般不用点）" data-en="Sync settings (usually unnecessary)">同步设置（一般不用点）</button>
       </div>
       <div class="field" style="margin-top:10px">
         <span class="field-k" data-zh="同步状态" data-en="Sync status">同步状态</span>
-        <span class="field-v" id="cloudStatus">未登录</span><span class="dot" id="cloudDot"></span>
+        <span class="field-v" id="cloudStatus">正在连接…</span><span class="dot" id="cloudDot"></span>
       </div>
-      <div class="man-tip" data-zh="手机浏览器没法直接写本地文件夹，所以手机上只走这一条。登录一次就记住，下次打开自动同步。" data-en="A phone browser cannot write to a local folder, so phones use this route only. Sign in once and it is remembered.">手机浏览器没法直接写本地文件夹，所以手机上只走这一条。登录一次就记住，下次打开自动同步。</div>
+      <div class="man-tip" data-zh="手机浏览器没法直接写本地文件夹，所以手机上只走云端这一条；只要在同一个豆包账号里打开，就不用手动做任何事。" data-en="A phone browser cannot write to a local folder, so phones use the cloud route only; inside the same Doubao account nothing needs to be done by hand.">手机浏览器没法直接写本地文件夹，所以手机上只走云端这一条；只要在同一个豆包账号里打开，就不用手动做任何事。</div>
 
       <div class="man-h" style="margin:18px 0 8px"><span class="man-title" data-zh="B · 电脑：存进百度网盘「同步空间」" data-en="B · Computer: save into Baidu Netdisk “Sync Space”"style="font-size:13px">B · 电脑：存进百度网盘「同步空间」</span></div>
 <svg class="man-illo" viewBox="0 0 320 104" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -6408,7 +6408,7 @@ function cropRectFrac(){
 })();
 
 /* ---------------- 版本与更新提示 ---------------- */
-var APP_VERSION = "2026.11.08-52";
+var APP_VERSION = "2026.11.08-53";
 function showUpdateChip(){
   if(document.getElementById("updateChip")) return;
   var b = document.createElement("button");
@@ -7446,6 +7446,145 @@ var CLOUD = {
   busy: false
 };
 
+/* ---------------- 零登录身份：同一个豆包账号 = 同一份画板 ----------------
+   豆包托管会往页面注入 window.userId（未登录时为空串），运行时还有
+   /app/<id>/__runtime__/api/v1/studio/lark/user_info 可拿账号身份。
+   拿到就把账号身份哈希成一组固定凭据，静默登录/注册一次；
+   拿不到（比如直接用浏览器双击打开）就退化成"本机身份"，同机同浏览器自动同步。 */
+var PB_ID = { seed: "", kind: "device", hash: "", label: "" };
+
+function pbFnv(s){
+  var h = 0x811c9dc5;
+  for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
+  return ("0000000" + h.toString(16)).slice(-8);
+}
+function pbHash(str){
+  return new Promise(function(res){
+    var fb = function(){ res(pbFnv(str) + pbFnv(str.split("").reverse().join("")) + pbFnv("pb" + str.length)); };
+    try{
+      if(window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder){
+        crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
+          var a = Array.prototype.slice.call(new Uint8Array(buf));
+          var hex = "";
+          for(var i = 0; i < a.length; i++){ hex += ("0" + a[i].toString(16)).slice(-2); }
+          res(hex.slice(0, 40));
+        }, fb);
+        return;
+      }
+    }catch(err){}
+    fb();
+  });
+}
+function pbLocalDevId(){
+  var v = null;
+  try{ v = localStorage.getItem("pb-dev-id"); }catch(err){}
+  if(!v){
+    v = "dev-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    try{ localStorage.setItem("pb-dev-id", v); }catch(err){}
+  }
+  return v;
+}
+function pbRuntimeUserInfo(){
+  return new Promise(function(res){
+    var appId = "";
+    try{ appId = window.appId || ""; }catch(err){}
+    if(!appId) return res(null);
+    var csrf = "";
+    try{ csrf = window.csrfToken || ""; }catch(err){}
+    setTimeout(function(){ res(null); }, 5000);   /* 万一挂住，别卡住启动 */
+    fetch("/app/" + appId + "/__runtime__/api/v1/studio/lark/user_info", {
+      credentials: "include",
+      cache: "no-store",
+      headers: { "X-Suda-Csrf-Token": csrf }
+    }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      var u = (d && d.data) || d || null;
+      var id = u && (u.open_id || u.openId || u.user_id || u.userId || u.union_id || u.unionId);
+      res(id ? String(id) : null);
+    }).catch(function(){ res(null); });
+  });
+}
+async function pbIdentityInit(){
+  var hostId = "";
+  try{ if(window.userId) hostId = String(window.userId); }catch(err){}
+  if(!hostId){
+    try{ hostId = await pbRuntimeUserInfo() || ""; }catch(err){ hostId = ""; }
+  }
+  if(hostId){
+    PB_ID.kind = "doubao";
+    PB_ID.seed = "doubao|" + hostId;
+    PB_ID.label = "豆包账号";
+  } else {
+    PB_ID.kind = "device";
+    PB_ID.seed = "device|" + pbLocalDevId();
+    PB_ID.label = "本机";
+  }
+  PB_ID.hash = await pbHash("paperboard-zero-login|" + PB_ID.seed);
+  return PB_ID;
+}
+function pbCreds(){
+  var h = PB_ID.hash || "";
+  return {
+    email: "pb-" + h.slice(0, 20) + "@pb-sync.example.com",
+    password: "pb" + h.slice(20, 40) + h.slice(0, 8)
+  };
+}
+
+var pbAutoTask = null;
+function cloudAutoAuth(){
+  if(pbAutoTask) return pbAutoTask;
+  pbAutoTask = cloudAutoAuthOnce().then(function(v){ pbAutoTask = null; return v; },
+                                       function(){ pbAutoTask = null; return false; });
+  return pbAutoTask;
+}
+async function cloudAutoAuthOnce(){
+  if(!cloudReady()){ CLOUD.state = "off"; return false; }
+  if(!PB_ID.hash) await pbIdentityInit();
+  var c = pbCreds();
+  if(CLOUD.session && CLOUD.session.email === c.email){
+    if(!cloudExpired()) return true;
+    if(await cloudRefresh()) return true;
+  }
+  try{
+    var d = await cloudAuth("/auth/v1/token?grant_type=password", { email: c.email, password: c.password }, false);
+    cloudAdoptSession(d, c.email);
+    CLOUD.state = "linked";
+    return true;
+  }catch(err){}
+  try{
+    var d2 = await cloudAuth("/auth/v1/signup", { email: c.email, password: c.password }, false);
+    if(d2 && d2.access_token){
+      cloudAdoptSession(d2, c.email);
+      CLOUD.state = "linked";
+      return true;
+    }
+  }catch(err2){
+    CLOUD.state = "error";
+    return false;
+  }
+  CLOUD.state = "error";
+  return false;
+}
+
+function cloudBoot(){
+  if(!cloudReady()) return;
+  CLOUD.bootTries = CLOUD.bootTries || 0;
+  cloudAutoAuth().then(function(ok){
+    cloudPaint(ok ? "" : "云端连不上，先存本机");
+    if(!ok){
+      /* 后端暂停/断网：安静地退避重试，不弹任何登录框 */
+      if(CLOUD.bootTries < 6){
+        CLOUD.bootTries += 1;
+        clearTimeout(CLOUD.bootTimer);
+        CLOUD.bootTimer = setTimeout(cloudBoot, 6000 * CLOUD.bootTries);
+      }
+      return;
+    }
+    CLOUD.bootTries = 0;
+    cloudStartPolling();
+    cloudAlignAfterLogin();
+  });
+}
+
 function cloudLoad(){
   try{
     var raw = localStorage.getItem("pb-cloud");
@@ -7801,8 +7940,11 @@ async function cloudAdopt(manual){
 
 function cloudStatusText(){
   if(!cloudReady()) return tr("未配置");
-  if(!CLOUD.session) return tr("已配置 · 未登录云端");
-  return tr("已连接 ") + (CLOUD.session.email || "");
+  if(!cloudLinked()){
+    if(CLOUD.state === "error") return tr("云端离线 · 已存本机");
+    return tr("正在连接云端…");
+  }
+  return PB_ID.kind === "doubao" ? tr("已同步 · 豆包账号") : tr("已同步 · 本机身份");
 }
 
 function cloudPaint(msg){
@@ -8282,19 +8424,14 @@ function boot(){
   hideLogin();
   if(!window.showDirectoryPicker){
     var pf = $("#btnPickFolder");
-    if(pf) pf.textContent = "登录云端账号（自动多端同步）";
-    var fb = $("#btnFolder"); if(fb) fb.textContent = "登录云端账号（自动同步）";
-    var ft = $("#footText"); if(ft) ft.textContent = "手机端走云端同步：登录后自动上传，换设备打开即拉取。";
+    if(pf) pf.textContent = "多端同步（已自动，不用登录）";
+    var fb = $("#btnFolder"); if(fb) fb.textContent = "多端同步（已自动）";
+    var ft = $("#footText"); if(ft) ft.textContent = "手机端走云端：同一个豆包账号打开即同一份，不用登录。";
     var wn = $("#btnWriteNow"); if(wn) wn.style.display = "none";
     var rs = $("#btnRestore"); if(rs) rs.style.display = "none";
   }
-  if(CLOUD.session){
-    cloudRestoreSession(function(ok){
-      if(!ok) cloudPaint("云端登录已过期，可在面板里重新登录");
-    });
-  }else{
-    cloudPaint();
-  }
+  cloudPaint();
+  cloudBoot();
 
   /* 每 5 分钟自动备份一次 */
   setInterval(function(){
