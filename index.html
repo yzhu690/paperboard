@@ -6408,7 +6408,7 @@ function cropRectFrac(){
 })();
 
 /* ---------------- 版本与更新提示 ---------------- */
-var APP_VERSION = "2026.11.08-53";
+var APP_VERSION = "2026.11.08-54";
 function showUpdateChip(){
   if(document.getElementById("updateChip")) return;
   var b = document.createElement("button");
@@ -7824,6 +7824,9 @@ async function cloudAlignAfterLogin(){
     var row = await cloudPull(true);
     var rBoards = row && row.payload && Array.isArray(row.payload.boards) ? row.payload.boards : null;
     if(!rBoards || !rBoards.length){
+      /* 本机还是出厂欢迎画板：别把这张空板推上去，等有真实内容的那台设备先推，
+         否则后连上的电脑会被告知"云端更新"而差点覆盖掉本机内容 */
+      if(DEFAULT_DOC) return;
       await cloudPush(true);
       cloudPaint("已上传 HH:MM");
       return;
