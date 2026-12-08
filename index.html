@@ -1518,6 +1518,7 @@ details.man-adv .inner{padding:0 12px 12px}
       </div>
 
       <div class="drawer-note">数据先存在本机浏览器里，再写进你指定的网盘同步文件夹。</div>
+      <button class="btn-check-update" id="btnSyncDiag" type="button" data-zh="同步自检" data-en="Sync self-check">同步自检</button>
       <button class="btn-check-update" id="btnCheckUpdate" type="button" data-zh="检查更新" data-en="Check for updates">检查更新</button>
     </div>
   </aside>
@@ -6408,7 +6409,7 @@ function cropRectFrac(){
 })();
 
 /* ---------------- 版本与更新提示 ---------------- */
-var APP_VERSION = "2026.11.08-54";
+var APP_VERSION = "2026.11.08-55";
 function showUpdateChip(){
   if(document.getElementById("updateChip")) return;
   var b = document.createElement("button");
@@ -7548,8 +7549,9 @@ async function cloudAutoAuthOnce(){
     var d = await cloudAuth("/auth/v1/token?grant_type=password", { email: c.email, password: c.password }, false);
     cloudAdoptSession(d, c.email);
     CLOUD.state = "linked";
+    CLOUD.lastErr = "";
     return true;
-  }catch(err){}
+  }catch(err){ CLOUD.lastErr = "登录：" + String(err && err.message || err); }
   try{
     var d2 = await cloudAuth("/auth/v1/signup", { email: c.email, password: c.password }, false);
     if(d2 && d2.access_token){
@@ -7558,6 +7560,7 @@ async function cloudAutoAuthOnce(){
       return true;
     }
   }catch(err2){
+    CLOUD.lastErr = "注册：" + String(err2 && err2.message || err2);
     CLOUD.state = "error";
     return false;
   }
@@ -7665,11 +7668,16 @@ async function cloudAuth(path, body, withAuth){
     if(!CLOUD.session || !CLOUD.session.access_token) throw new Error("请先登录云端账号");
     auth = CLOUD.session.access_token;
   }
-  var r = await fetch(CLOUD.url + path, {
-    method: "POST",
-    headers: cloudHeaders(auth),
-    body: JSON.stringify(body || {})
-  });
+  var r;
+  try{
+    r = await fetch(CLOUD.url + path, {
+      method: "POST",
+      headers: cloudHeaders(auth),
+      body: JSON.stringify(body || {})
+    });
+  }catch(netErr){
+    throw new Error("网络不通（域名解析不到或超时）");
+  }
   var txt = await r.text();
   var data = null;
   try{ data = txt ? JSON.parse(txt) : null; }catch(err){ data = { raw: txt }; }
@@ -8325,6 +8333,18 @@ function boot(){
   var pvCommit = $("#pvCommit"); if(pvCommit) pvCommit.addEventListener("click", function(){ commitPreview(); });
   readSnaps(function(list){ fillSnapSelect(list); });
   setTimeout(function(){ takeSnapshot(true); }, 1200);
+  var diagBtn = $("#btnSyncDiag");
+  if(diagBtn) diagBtn.addEventListener("click", function(){
+    var parts = [];
+    parts.push(tr("版本") + " " + APP_VERSION);
+    parts.push(tr("身份") + " " + (PB_ID.kind === "doubao" ? tr("豆包账号") : tr("本机")));
+    parts.push(tr("档案") + " " + String(PB_ID.hash || "-").slice(0, 8));
+    parts.push(tr("后端") + " " + (CLOUD.url ? CLOUD.url.replace(/^https:\/\//, "") : tr("未配置")));
+    parts.push(tr("状态") + " " + (cloudLinked() ? tr("已连上") : (CLOUD.state === "error" ? tr("连不上") : tr("未连"))));
+    if(CLOUD.lastErr) parts.push(tr("原因") + " " + CLOUD.lastErr);
+    askConfirm("同步自检", parts.join(" ｜ "), "知道了");
+  });
+
   var checkBtn = $("#btnCheckUpdate");
   if(checkBtn) checkBtn.addEventListener("click", function(){
     checkBtn.disabled = true;
