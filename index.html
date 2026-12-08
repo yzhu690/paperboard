@@ -6409,7 +6409,7 @@ function cropRectFrac(){
 })();
 
 /* ---------------- 版本与更新提示 ---------------- */
-var APP_VERSION = "2026.11.08-55";
+var APP_VERSION = "2026.11.08-56";
 function showUpdateChip(){
   if(document.getElementById("updateChip")) return;
   var b = document.createElement("button");
@@ -7669,14 +7669,23 @@ async function cloudAuth(path, body, withAuth){
     auth = CLOUD.session.access_token;
   }
   var r;
+  var ab = null, tid = null;
   try{
-    r = await fetch(CLOUD.url + path, {
+    var opt = {
       method: "POST",
       headers: cloudHeaders(auth),
       body: JSON.stringify(body || {})
-    });
+    };
+    if(window.AbortController){
+      ab = new AbortController();
+      opt.signal = ab.signal;
+      tid = setTimeout(function(){ try{ ab.abort(); }catch(err){} }, 8000);
+    }
+    r = await fetch(CLOUD.url + path, opt);
   }catch(netErr){
     throw new Error("网络不通（域名解析不到或超时）");
+  }finally{
+    if(tid) clearTimeout(tid);
   }
   var txt = await r.text();
   var data = null;
@@ -7952,7 +7961,7 @@ async function cloudAdopt(manual){
 function cloudStatusText(){
   if(!cloudReady()) return tr("未配置");
   if(!cloudLinked()){
-    if(CLOUD.state === "error") return tr("云端离线 · 已存本机");
+    if(CLOUD.state === "error") return tr("云端连不上 · 已存本机");
     return tr("正在连接云端…");
   }
   return PB_ID.kind === "doubao" ? tr("已同步 · 豆包账号") : tr("已同步 · 本机身份");
@@ -8340,8 +8349,8 @@ function boot(){
     parts.push(tr("身份") + " " + (PB_ID.kind === "doubao" ? tr("豆包账号") : tr("本机")));
     parts.push(tr("档案") + " " + String(PB_ID.hash || "-").slice(0, 8));
     parts.push(tr("后端") + " " + (CLOUD.url ? CLOUD.url.replace(/^https:\/\//, "") : tr("未配置")));
-    parts.push(tr("状态") + " " + (cloudLinked() ? tr("已连上") : (CLOUD.state === "error" ? tr("连不上") : tr("未连"))));
-    if(CLOUD.lastErr) parts.push(tr("原因") + " " + CLOUD.lastErr);
+    parts.push(tr("状态") + " " + (cloudLinked() ? tr("已连上") : (CLOUD.state === "error" ? tr("连不上") : tr("连接中"))));
+    parts.push(tr("原因") + " " + (CLOUD.lastErr || tr("还在等云端回应")));
     askConfirm("同步自检", parts.join(" ｜ "), "知道了");
   });
 
